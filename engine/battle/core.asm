@@ -2413,6 +2413,7 @@ WinTrainerBattle:
 	ret
 
 .give_money
+	call StealTrainerParty
 	ld a, [wAmuletCoin]
 	and a
 	call nz, .DoubleReward
@@ -9145,3 +9146,5 @@ BattleStartMessage:
 	farcall Mobile_PrintOpponentBattleMessage
 
 	ret
+
+INCLUDE "engine/battle/steal_trainer_party.asm"
